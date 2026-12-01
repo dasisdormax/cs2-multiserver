@@ -2,6 +2,6 @@
 
 PluginPackage.cssharp::download () {
 	PluginHelper::unpackZip \
-		https://github.com/roflmuffin/CounterStrikeSharp/releases/download/v1.0.379/counterstrikesharp-with-runtime-linux-1.0.379.zip \
-		bd7e52265346a66a3106934c1f1085b642ec5560b7f070a9b10be510341d583a
+		https://github.com/roflmuffin/CounterStrikeSharp/releases/download/v1.0.381/counterstrikesharp-with-runtime-linux-1.0.381.zip \
+		3de07c58ebc152dc4121e45c6cd58622566df2146ae6ccf134f6b44aa339782a
 }
