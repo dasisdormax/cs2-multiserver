@@ -1,6 +1,6 @@
 # Configuration
 
-[Back to README](../README.md#configuration-and-environment-variables)
+[Back to README](../README.md#configuration)
 
 ## Configuration files
 
@@ -135,7 +135,7 @@ Spectators can join from the CS2 console with `connect server-ip:tv-port`. If yo
 
 ## Steam API Helper
 
-For a manually supplied Game Server Login Token, follow the [README](../README.md#configuration-and-environment-variables). To have the manager create tokens, include `SteamAPIHelper` in `MSM_ADDONS` in `~/msm.d/cs2/cfg/defaults.conf`, keeping any other helpers you use:
+For a manually supplied Game Server Login Token, follow the [README](../README.md#configuration). To have the manager create tokens, include `SteamAPIHelper` in `MSM_ADDONS` in `~/msm.d/cs2/cfg/defaults.conf`, keeping any other helpers you use:
 
 ```bash
 MSM_ADDONS="PluginHelper SteamAPIHelper"

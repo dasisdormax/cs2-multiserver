@@ -1,6 +1,7 @@
 #!/bin/bash
 set -eu
 repo=$(cd "$(dirname "$0")/.." && pwd)
+THIS_COMMAND=cs2-server
 testdir=$(mktemp -d)
 trap 'rm -rf "$testdir"' EXIT
 source "$repo/program/Core/BaseInstallation/functions.sh"
@@ -32,7 +33,11 @@ USER_DIR="$testdir/user"
 for addons in 'SourcemodHelper' 'PluginHelper' 'SourcemodHelper PluginHelper' 'PluginHelper SourcemodHelper'; do
   ::init
   MSM_ADDONS=$addons ::loadAddons
-  [[ $RequestedModules == ' PluginHelper' ]]
+  if [[ $addons == *PluginHelper* ]]; then
+    [[ $RequestedModules == ' PluginHelper' ]]
+  else
+    [[ -z $RequestedModules ]]
+  fi
 done
 [[ $(::moduleDir PluginHelper) == "$repo/addons/PluginHelper" ]]
 mkdir -p "$testdir/other/addons/ExamplePlugin"
@@ -53,7 +58,8 @@ THIS_DIR=$repo
   MSM_ADDONS='SourcemodHelper PluginHelper'
   ::loadAddons || true
   [[ $Modules == 'PluginHelper ' ]]
-  [[ $ALL_HOOKS == *'after~App::buildLaunchCommand@PluginHelper::updateInstance'* ]]
+  [[ $ALL_HOOKS == *'before~Core.Wrapper::prepareLaunch@PluginHelper::initVars'* ]]
+  [[ $ALL_HOOKS == *'after~Core.Wrapper::prepareLaunch@PluginHelper::updateInstance'* ]]
 )
 
 ::registerHook () { true; }

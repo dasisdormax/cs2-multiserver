@@ -15,14 +15,14 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 redactor = module.Redactor([b"secret-key", b"token123"])
 assert redactor.feed(b"before sec") == b"before sec"
-assert redactor.feed(b"ret-key,more\n") == b"ret*********\n"
+assert redactor.feed(b"ret-key,more\n") == b"ret****,more\n"
 assert redactor.feed(b"token123 done") == b"token1** done"
 assert redactor.finish() == b""
 assert module.Redactor([b"", b""]).feed(b"ordinary output") == b"ordinary output"
 assert module.Redactor([b"abc"]).feed(b"abc123 done") == b"abc*** done"
 
-# Compare chunked filtering with the original byte-wise rules, including
-# overlapping prefixes, whitespace, and prefixes split across reads.
+# Compare chunked filtering with byte-wise filtering across token boundaries
+# and prefixes split across reads.
 def reference(chunks, secrets):
     prefixes = tuple(secret[:6] for secret in secrets if secret)
     recent = b""
@@ -32,7 +32,7 @@ def reference(chunks, secrets):
         output = bytearray()
         for byte in chunk:
             char = bytes((byte,))
-            if masking and not char.isspace():
+            if masking and byte in b"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ+_-":
                 output.extend(b"*")
                 continue
             masking = False
@@ -46,7 +46,7 @@ def reference(chunks, secrets):
 
 rng = random.Random(42)
 for _ in range(2000):
-    alphabet = b"abc \t\n\r\v\f\x00\xff"
+    alphabet = b"abc09AZ+_-,. \t\n\r\v\f\x00\xff"
     secrets = [rng.randbytes(rng.randrange(1, 8)) if rng.randrange(4) == 0 else
                bytes(rng.choice(alphabet) for _ in range(rng.randrange(7)))
                for _ in range(2)]

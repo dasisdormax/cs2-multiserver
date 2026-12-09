@@ -121,6 +121,7 @@ Core.Setup::beginSetup () {
 			If you want to start over, delete that file and run this command again.
 		EOF
 		Core.Setup::loadConfig || return
+		App::installUpdater || return
 		local previous_addons=$MSM_ADDONS
 		Core.Setup::selectAddons || return
 		if [[ $MSM_ADDONS != "$previous_addons" ]]; then

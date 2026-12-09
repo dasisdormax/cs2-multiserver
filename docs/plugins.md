@@ -1,6 +1,6 @@
 # Addons and Plugins
 
-[Back to README](../README.md#counterstrikesharp)
+[Back to README](../README.md#addons-and-plugins)
 
 
 ## Addon selection
